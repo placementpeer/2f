@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logged in</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; display: flex;
+               justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 30px 40px; border-radius: 8px;
+               box-shadow: 0 2px 10px rgba(0,0,0,0.15); width: 420px; }
+        h2 { color: #16781e; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+        a { color: #2c5aa0; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>&#10003; Login successful</h2>
+        <p>Welcome back! The application returned the following row(s) from the
+        <code>users</code> table:</p>
+        <table>
+            <tr><th>id</th><th>username</th><th>password</th><th>role</th></tr>
+            {% for row in rows %}
+            <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td></tr>
+            {% endfor %}
+        </table>
+        <p><a href="/">&larr; Back to login</a></p>
+    </div>
+</body>
+</html>

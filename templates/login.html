@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ app_title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; display: flex;
+               justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 30px 40px; border-radius: 8px;
+               box-shadow: 0 2px 10px rgba(0,0,0,0.15); width: 320px; }
+        h2 { margin-top: 0; color: #333; }
+        input { width: 100%; padding: 8px; margin: 6px 0 14px 0; box-sizing: border-box;
+                border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background: #2c5aa0; color: white;
+                 border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1e3f73; }
+        .error { color: #b00020; margin-bottom: 10px; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px;
+                 font-size: 12px; margin-bottom: 10px; }
+        .vuln { background: #ffe0e0; color: #b00020; }
+        .secure { background: #e0ffe4; color: #16781e; }
+        .query-box { background: #222; color: #0f0; font-family: monospace;
+                     padding: 10px; border-radius: 4px; font-size: 12px;
+                     margin-top: 15px; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <span class="badge {{ 'vuln' if mode == 'vulnerable' else 'secure' }}">
+            {{ 'VULNERABLE VERSION' if mode == 'vulnerable' else 'SECURE VERSION' }}
+        </span>
+        <h2>{{ app_title }}</h2>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username" value="{{ last_username or '' }}">
+            <label>Password</label>
+            <input type="text" name="password" value="{{ last_password or '' }}">
+            <button type="submit">Login</button>
+        </form>
+        {% if query_shown %}
+        <div class="query-box">{{ query_shown }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
